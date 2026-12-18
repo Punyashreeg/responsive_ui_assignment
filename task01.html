@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Product Showcase Card</title>
+
+    <style>
+        /* Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            padding: 30px 15px;
+            display: flex;
+            justify-content: center;
+        }
+
+        /* Product Card */
+        .product-card {
+            width: 100%;
+            max-width: 850px;
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 25px;
+            box-shadow: 0 4px 15px #00000020;
+        }
+
+        /* Product Image */
+        .image-box {
+            position: relative;
+            overflow: hidden;
+            border-radius: 10px;
+        }
+
+        .image-box img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .image-box:hover img {
+            transform: scale(1.04);
+        }
+
+        .popular {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: #dbeafe;
+            color: #0369a1;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        /* Product Details */
+        .details {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .category-rating {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .category {
+            background: #e2e8f0;
+            padding: 8px 12px;
+            border-radius: 5px;
+        }
+
+        .rating {
+            color: #f59e0b;
+            font-weight: bold;
+        }
+
+        h2 {
+            font-size: 25px;
+            margin-bottom: 10px;
+        }
+
+        .description {
+            color: #64748b;
+            line-height: 1.6;
+        }
+
+        /* Features */
+        .features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .features span {
+            background: #e0f2fe;
+            color: #0369a1;
+            padding: 9px 12px;
+            border-radius: 5px;
+        }
+
+        /* Price and Button */
+        .bottom {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 15px;
+        }
+
+        .price {
+            font-size: 26px;
+            font-weight: bold;
+        }
+
+        .tax {
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        button {
+            background: #0284c7;
+            color: white;
+            border: none;
+            padding: 14px 25px;
+            border-radius: 7px;
+            font-size: 16px;
+            cursor: pointer;
+            width: 100%;
+            transition: transform 0.2s ease;
+        }
+
+        button:hover {
+            background: #0369a1;
+        }
+
+        button:active {
+            transform: scale(0.96);
+        }
+
+        /* Desktop View */
+        @media (min-width: 768px) {
+
+            .product-card {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .image-box img {
+                height: 100%;
+                min-height: 350px;
+            }
+
+            .bottom {
+                flex-direction: row;
+                align-items: center;
+            }
+
+            button {
+                width: auto;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <main class="product-card">
+
+        <!-- Product Image -->
+        <div class="image-box">
+
+            <img
+                src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?w=900"
+                alt="Desk Workspace Mat">
+
+            <span class="popular">POPULAR</span>
+
+        </div>
+
+        <!-- Product Information -->
+        <div class="details">
+
+            <div class="category-rating">
+                <span class="category">Workspace</span>
+                <span class="rating">4.9 ★</span>
+            </div>
+
+            <div>
+                <h2>Desk Workspace Mat</h2>
+
+                <p class="description">
+                    Make your workspace beautiful and
+                    comfortable with our premium desk mat.
+                    Perfect for everyday use.
+                </p>
+            </div>
+
+            <!-- Features -->
+            <div>
+                <h3>FEATURES</h3>
+
+                <div class="features">
+                    <span>Waterproof</span>
+                    <span>Durable</span>
+                    <span>Premium Quality</span>
+                </div>
+            </div>
+
+            <!-- Price and Button -->
+            <div class="bottom">
+
+                <div>
+                    <p class="price">₹1,499</p>
+                    <p class="tax">Tax included</p>
+                </div>
+
+                <button>Add to Bag</button>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</body>
+</html>
+
