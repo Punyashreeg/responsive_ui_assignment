@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Responsive Pricing Cards</title>
+
+    <style>
+
+        /* Basic Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            padding: 30px 15px;
+            color: #1e293b;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            text-align: center;
+        }
+
+        h1 {
+            margin-bottom: 20px;
+        }
+
+        .subtitle {
+            color: #64748b;
+            margin-bottom: 25px;
+        }
+
+        /* Billing Toggle */
+        .billing-toggle {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: white;
+            padding: 8px;
+            border-radius: 30px;
+            margin-bottom: 35px;
+        }
+
+        .billing-toggle span {
+            padding: 10px 18px;
+            border-radius: 20px;
+            cursor: pointer;
+        }
+
+        .billing-toggle .active {
+            background: #2563eb;
+            color: white;
+        }
+
+        /* Pricing Grid */
+        .pricing-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
+        /* Pricing Cards */
+        .card {
+            background: white;
+            padding: 30px 20px;
+            border-radius: 15px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 20px;
+            box-shadow: 0 4px 12px #00000015;
+            transition: transform 0.25s ease,
+                        box-shadow 0.25s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 10px 25px #00000020;
+        }
+
+        /* Popular Pro Card */
+        .popular {
+            border: 2px solid #2563eb;
+            animation: glow 2s infinite alternate;
+        }
+
+        @keyframes glow {
+            from {
+                box-shadow: 0 0 5px #93c5fd;
+            }
+
+            to {
+                box-shadow: 0 0 18px #3b82f6;
+            }
+        }
+
+        .badge {
+            background: #dbeafe;
+            color: #2563eb;
+            padding: 7px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        h2 {
+            margin-bottom: 15px;
+        }
+
+        .price {
+            font-size: 30px;
+            font-weight: bold;
+            margin: 15px 0;
+        }
+
+        .price span {
+            font-size: 14px;
+            color: #64748b;
+        }
+
+        .features {
+            list-style: none;
+            text-align: left;
+            line-height: 2.5;
+        }
+
+        .features li {
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        /* Select Button */
+        button {
+            width: 100%;
+            padding: 13px;
+            border: none;
+            background: #2563eb;
+            color: white;
+            border-radius: 7px;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        /* Desktop View */
+        @media (min-width: 850px) {
+
+            .pricing-container {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 1.5rem;
+            }
+
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <main class="container">
+
+        <h1>Choose Your Plan</h1>
+
+        <p class="subtitle">
+            Select the best plan for your needs
+        </p>
+
+        <!-- Billing Toggle -->
+        <div class="billing-toggle">
+            <span class="active">Monthly</span>
+            <span>Annual</span>
+        </div>
+
+        <!-- Pricing Cards -->
+        <section class="pricing-container">
+
+            <!-- Starter Plan -->
+            <div class="card">
+
+                <div>
+                    <h2>Starter</h2>
+
+                    <p class="price">Free</p>
+
+                    <ul class="features">
+                        <li>✓ Basic Features</li>
+                        <li>✓ 5 Projects</li>
+                        <li>✓ 1 GB Storage</li>
+                        <li>✓ Email Support</li>
+                    </ul>
+                </div>
+
+                <button>Select</button>
+
+            </div>
+
+            <!-- Pro Plan -->
+            <div class="card popular">
+
+                <div>
+                    <span class="badge">POPULAR</span>
+
+                    <h2>Pro Plan</h2>
+
+                    <p class="price">₹799<span>/mo</span></p>
+
+                    <ul class="features">
+                        <li>✓ All Basic Features</li>
+                        <li>✓ Unlimited Projects</li>
+                        <li>✓ 50 GB Storage</li>
+                        <li>✓ Priority Support</li>
+                    </ul>
+                </div>
+
+                <button>Select Pro</button>
+
+            </div>
+
+            <!-- Team Plan -->
+            <div class="card">
+
+                <div>
+                    <h2>Team</h2>
+
+                    <p class="price">₹1,999<span>/mo</span></p>
+
+                    <ul class="features">
+                        <li>✓ All Pro Features</li>
+                        <li>✓ Team Collaboration</li>
+                        <li>✓ 200 GB Storage</li>
+                        <li>✓ 24/7 Support</li>
+                    </ul>
+                </div>
+
+                <button>Select</button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+</html>
+
